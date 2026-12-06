@@ -75,6 +75,8 @@ const translations = {
     filterApplications: "Applications",
     filterWebsites: "Websites",
     projectIndex: "PROJECT",
+    liveDemo: "Live Demo",
+    sourceCode: "GitHub",
     latest: "MOST RECENT",
     tagsLabel: "Technologies and focus",
     contactEyebrow: "04 — WHAT’S NEXT?",
@@ -156,6 +158,8 @@ const translations = {
     filterApplications: "Applications",
     filterWebsites: "Sites web",
     projectIndex: "PROJET",
+    liveDemo: "Démo en direct",
+    sourceCode: "GitHub",
     latest: "LE PLUS RÉCENT",
     tagsLabel: "Technologies et domaines",
     contactEyebrow: "04 — ET ENSUITE ?",
@@ -184,6 +188,8 @@ const projects = [
       "Un projet full-stack de gestion des patients d’un hôpital, centré sur l’attribution d’un lit à chaque patient.",
     tags: ["Full-stack", "Patient workflow", "Latest project"],
     tagsFr: ["Full-stack", "Parcours patient", "Projet le plus récent"],
+    liveDemoUrl: "https://gestion-patient-chu.onrender.com",
+    githubUrl: "https://github.com/tsanta-rajaofeno/gestion-patient-CHU-2",
     visual: "visual-patient",
     symbol: "+",
   },
@@ -200,6 +206,8 @@ const projects = [
       "Une démonstration interactive en HTML, CSS et JavaScript présentant la méthode de Cramer, un tableau de données et un graphique à barres.",
     tags: ["HTML", "CSS", "JavaScript", "Bootstrap", "jQuery UI", "Chart.js"],
     tagsFr: ["HTML", "CSS", "JavaScript", "Bootstrap", "jQuery UI", "Chart.js"],
+    liveDemoUrl: "https://dhtml-nine.vercel.app",
+    githubUrl: "https://github.com/tsanta-rajaofeno/dhtml",
     visual: "visual-math",
     symbol: "∑",
   },
@@ -216,6 +224,8 @@ const projects = [
       "Mon premier projet : un site vitrine simple pour une résidence, réalisé en HTML et CSS.",
     tags: ["HTML", "CSS", "First project"],
     tagsFr: ["HTML", "CSS", "Premier projet"],
+    liveDemoUrl: "https://rdi-tnr.vercel.app",
+    githubUrl: "https://github.com/tsanta-rajaofeno/rdi",
     visual: "visual-residence",
     symbol: "⌂",
   },
@@ -408,7 +418,31 @@ function renderProjects(filter) {
       tags.append(tag);
     });
 
-    content.append(category, title, summary, tags);
+    const links = document.createElement("div");
+    links.className = "project-links";
+
+    [
+      {
+        label: isFrench ? translations.fr.liveDemo : translations.en.liveDemo,
+        url: project.liveDemoUrl,
+        className: "project-link project-link-demo",
+      },
+      {
+        label: isFrench ? translations.fr.sourceCode : translations.en.sourceCode,
+        url: project.githubUrl,
+        className: "project-link project-link-source",
+      },
+    ].forEach(function (projectLink) {
+      const link = document.createElement("a");
+      link.className = projectLink.className;
+      link.href = projectLink.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = projectLink.label;
+      links.append(link);
+    });
+
+    content.append(category, title, summary, tags, links);
     card.append(visual, content);
     column.append(card);
     projectGrid.append(column);
